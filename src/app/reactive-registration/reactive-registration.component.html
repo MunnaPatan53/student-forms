@@ -1,0 +1,60 @@
+
+<h2>Reactive Student Registration</h2>
+
+<form [formGroup]="studentForm"
+      (ngSubmit)="submitForm()">
+
+  <label>Student Name:</label>
+
+  <input type="text" formControlName="name">
+
+  @if (studentForm.get('name')?.touched &&
+       studentForm.get('name')?.hasError('required')) {
+    <small>Name is required.</small>
+  }
+
+  @if (studentForm.get('name')?.touched &&
+       studentForm.get('name')?.hasError('minlength')) {
+    <small>Minimum 3 characters required.</small>
+  }
+
+  <br><br>
+
+  <label>Email:</label>
+
+  <input type="email" formControlName="email">
+
+  @if (studentForm.get('email')?.touched &&
+       studentForm.get('email')?.hasError('required')) {
+    <small>Email is required.</small>
+  }
+
+  @if (studentForm.get('email')?.touched &&
+       studentForm.get('email')?.hasError('email')) {
+    <small>Enter a valid email.</small>
+  }
+
+  <br><br>
+
+  <label>Age:</label>
+
+  <input type="number" formControlName="age">
+
+  @if (studentForm.get('age')?.touched &&
+       studentForm.get('age')?.hasError('required')) {
+    <small>Age is required.</small>
+  }
+
+  @if (studentForm.get('age')?.touched &&
+       studentForm.get('age')?.hasError('min')) {
+    <small>Age must be at least 18.</small>
+  }
+
+  <br><br>
+
+  <button type="submit"
+          [disabled]="studentForm.invalid">
+    Register
+  </button>
+
+</form>

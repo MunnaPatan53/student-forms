@@ -1,12 +1,11 @@
+
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ReactiveRegistrationComponent } from './reactive-registration/reactive-registration.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  standalone: true,
+  imports: [ReactiveRegistrationComponent],
+  template: '<app-reactive-registration></app-reactive-registration>'
 })
-export class AppComponent {
-  title = 'student-forms';
-}
+export class AppComponent {}
