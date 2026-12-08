@@ -15,7 +15,6 @@ import {
   styleUrl: './reactive-registration.component.css'
 })
 export class ReactiveRegistrationComponent {
-// Git practice: Reactive registration feature
   studentForm = new FormGroup({
 
     name: new FormControl('', [
